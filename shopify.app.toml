@@ -1,0 +1,21 @@
+# Production configuration of the Skysay Shopify app.
+# Deploy with: shopify app deploy
+
+client_id = "101e4bae8378cd6799ed337130271411"
+name = "Skysay"
+application_url = "https://skysay.ai/integrations/shopify"
+embedded = true
+
+[access_scopes]
+# The app reads nothing from the store yet. Scopes are added with the features that need them.
+scopes = ""
+
+[auth]
+redirect_urls = [ "https://skysay.ai/integrations/shopify" ]
+
+[webhooks]
+api_version = "2026-10"
+
+  [[webhooks.subscriptions]]
+  topics = [ "app/uninstalled" ]
+  uri = "https://api.skysay.ai/v1/stores/shopify/webhooks"

@@ -1,0 +1,21 @@
+# Staging configuration of the Skysay Shopify app. The two example.invalid addresses are placeholders: set them to the test stack before deploying.
+# Deploy with: shopify app deploy --config staging
+
+client_id = "1997463896d94229ca24dbb35c5e931c"
+name = "Skysay Staging"
+application_url = "https://staging-web.example.invalid/integrations/shopify"
+embedded = true
+
+[access_scopes]
+# The app reads nothing from the store yet. Scopes are added with the features that need them.
+scopes = ""
+
+[auth]
+redirect_urls = [ "https://staging-web.example.invalid/integrations/shopify" ]
+
+[webhooks]
+api_version = "2026-10"
+
+  [[webhooks.subscriptions]]
+  topics = [ "app/uninstalled" ]
+  uri = "https://staging-api.example.invalid/v1/stores/shopify/webhooks"
