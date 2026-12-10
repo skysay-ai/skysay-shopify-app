@@ -7,8 +7,8 @@ application_url = "https://skysay.ai/integrations/shopify"
 embedded = true
 
 [access_scopes]
-# The app reads nothing from the store yet. Scopes are added with the features that need them.
-scopes = ""
+# Order confirmation calls read new orders and write the result back as a tag and a note line.
+scopes = "read_orders,write_orders"
 
 [auth]
 redirect_urls = [ "https://skysay.ai/integrations/shopify" ]
@@ -18,4 +18,8 @@ api_version = "2026-10"
 
   [[webhooks.subscriptions]]
   topics = [ "app/uninstalled" ]
+  uri = "https://api.skysay.ai/v1/stores/shopify/webhooks"
+
+  [[webhooks.subscriptions]]
+  topics = [ "orders/create", "orders/cancelled" ]
   uri = "https://api.skysay.ai/v1/stores/shopify/webhooks"
