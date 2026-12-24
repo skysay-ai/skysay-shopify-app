@@ -23,3 +23,7 @@ api_version = "2026-10"
   [[webhooks.subscriptions]]
   topics = [ "orders/create", "orders/cancelled" ]
   uri = "https://staging-api.example.invalid/v1/stores/shopify/webhooks"
+
+  [[webhooks.subscriptions]]
+  compliance_topics = [ "customers/data_request", "customers/redact", "shop/redact" ]
+  uri = "https://staging-api.example.invalid/v1/stores/shopify/webhooks"
