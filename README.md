@@ -17,7 +17,11 @@ This repository holds the Shopify app configuration. The app itself is served by
 | `shopify.app.toml` | Production app |
 | `shopify.app.staging.toml` | Staging app; its two `example.invalid` addresses are placeholders to set before a deploy |
 
-Install is managed by Shopify: no OAuth redirect into Skysay. On the first open of the app page, Skysay exchanges the page's session token for an offline access token and creates one Skysay workspace for the store. The app asks for no access scopes yet. The `app/uninstalled` webhook switches the store's connection off and deletes its tokens.
+Shopify manages installation. On first open, Skysay exchanges the session token for an expiring offline access token and creates a workspace for the store. The app requests `read_orders` and `write_orders` to check orders and record call outcomes. The configuration subscribes to order creation and cancellation. The uninstall webhook disconnects the store and clears its tokens.
+
+Both configurations send Shopify's [mandatory privacy requests](https://shopify.dev/docs/apps/build/compliance/privacy-law-compliance) to the same signed webhook endpoint as order events. Skysay records the request and notifies the team for manual handling. Receipt does not mean that data has been exported or erased. When preparing staging, replace every occurrence of the placeholder hosts, including the privacy subscription URI.
+
+Validate each configuration with `shopify app config validate` and `shopify app config validate --config staging`. Validation does not register subscriptions. After an authorized rollout, check the active version in Shopify and verify delivery of all three privacy topics with synthetic data before submitting for review.
 
 Deploy a configuration with the [Shopify CLI](https://shopify.dev/docs/apps/build/cli-for-apps):
 
